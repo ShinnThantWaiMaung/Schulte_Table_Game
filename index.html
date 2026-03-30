@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schulte Table Game</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Schulte Table</h1>
+            <button id="btn-stats" class="icon-btn" aria-label="Statistics">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bar-chart-2"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+            </button>
+        </header>
+
+        <section class="game-dashboard">
+            <div class="controls-group">
+                <div class="control-item">
+                    <label for="grid-size">Grid Size</label>
+                    <select id="grid-size">
+                        <option value="3">3 × 3</option>
+                        <option value="4">4 × 4</option>
+                        <option value="5" selected>5 × 5</option>
+                        <option value="6">6 × 6</option>
+                        <option value="7">7 × 7</option>
+                        <option value="8">8 × 8</option>
+                        <option value="9">9 × 9</option>
+                    </select>
+                </div>
+                <div class="control-item">
+                    <label for="difficulty">Difficulty</label>
+                    <select id="difficulty">
+                        <option value="easy" selected>Easy (Normal)</option>
+                        <option value="hard">Hard (Strict)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="action-group">
+                <button id="btn-start" class="primary-btn">Start Game</button>
+                <button id="btn-reset" class="secondary-btn">Reset</button>
+            </div>
+        </section>
+
+        <section class="info-panel">
+            <div class="info-card">
+                <span class="info-label">Next Target</span>
+                <span id="next-target" class="info-value highlight">1</span>
+            </div>
+            <div class="info-card">
+                <span class="info-label">Timer</span>
+                <span id="timer" class="info-value">0.00s</span>
+            </div>
+            <div class="info-card">
+                <span class="info-label">Best Time (<span id="best-context">5x5 Easy</span>)</span>
+                <span id="best-time" class="info-value">--</span>
+            </div>
+        </section>
+
+        <main class="game-arena">
+            <div id="grid-container" class="grid" style="--grid-size: 5;">
+                <!-- Grid items injected via JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <!-- Game Over Modal -->
+        <div id="modal-game-over" class="modal hidden">
+            <h2 id="game-over-title">Completed!</h2>
+            <p class="score-text">Your time: <span id="final-time" class="highlight">0.00s</span></p>
+            <p id="new-best-badge" class="badge highlight hidden">New Best!</p>
+            <button id="btn-play-again" class="primary-btn">Play Again</button>
+        </div>
+
+        <!-- Stats Modal -->
+        <div id="modal-stats" class="modal hidden">
+            <div class="modal-header">
+                <h2>Best Scores</h2>
+                <button id="btn-close-stats" class="icon-btn">&times;</button>
+            </div>
+            <div class="stats-container" id="stats-container">
+                <!-- Stats injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
